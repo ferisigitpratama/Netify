@@ -12,9 +12,10 @@
 
     <!-- MENU -->
     <div class="flex gap-3 mb-5 justify-center">
-        <a href="/" class="bg-gray-300 px-3 py-1 rounded">Gangguan</a>
-        <a href="/update" class="bg-blue-200 px-3 py-1 rounded">Update</a>
-        <a href="/selesai" class="bg-green-200 px-3 py-1 rounded">Selesai</a>
+        <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
+        <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
+        <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
+        <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
     </div>
 
     <h1 class="text-xl font-bold mb-4 text-center">
@@ -28,32 +29,76 @@
         <input name="wilayah" placeholder="Wilayah" class="w-full border p-2 mb-2" required>
         <input name="reason" placeholder="Penyebab" class="w-full border p-2 mb-2" required>
         <input name="impact" placeholder="Dampak" class="w-full border p-2 mb-2" required>
-        <input type="datetime-local" name="waktu" class="w-full border p-2 mb-2" required>
+        <!-- <input type="datetime-local" name="waktu" class="w-full border p-2 mb-2" required> -->
 
-        <select name="status" class="w-full border p-2 mb-2">
-            <option>Investigasi</option>
-            <option>Dalam Penanganan</option>
+        <input type="text" 
+        name="waktu" 
+        placeholder="Start Date/Time" 
+        onfocus="(this.type='datetime-local'); this.showPicker()" 
+        onblur="if(!this.value) this.type='text'"
+        class="w-full mb-2 p-2 border rounded cursor-pointer" 
+        required>
+        <select name="status" id="status" onchange="toggleOther()" class="w-full border p-2 mb-3 rounded">
+            <option value="">-- Pilih Status --</option>
+            <option>Sedang Dalam Eskalasi Team Terkait</option>
+            <option>Sedang Dalam Penanganan</option>
+            <option value="lainnya">Lain-lain</option>
         </select>
+
+        <input type="text" name="status_lainnya" id="status_lainnya" 
+            placeholder="Masukkan status lain..." 
+            class="w-full border p-2 mb-3 rounded" 
+            style="display: none;">
+
+        <script>
+            function toggleOther() {
+            let status = document.getElementById("status").value;
+            let input = document.getElementById("status_lainnya");
+
+        // Jika value di atas sudah 'lainnya', maka kondisi ini akan jalan
+        if (status === "lainnya") {
+            input.style.display = "block";
+        } else {
+            input.style.display = "none";
+            input.value = "";
+        }
+        }
+        </script>
 
         <button class="bg-blue-600 text-white px-4 py-2 w-full rounded">
             Generate
         </button>
     </form>
 
+        <script>
+        function toggleOther() {
+            let status = document.getElementById("status").value;
+            let input = document.getElementById("status_lainnya");
+
+            if (status === "lainnya") {
+                input.style.display = "block";
+                input.focus(); // auto fokus biar enak
+            } else {
+                input.style.display = "none";
+                input.value = "";
+            }
+        }
+    </script>
+
     @if(isset($text))
 
-    @php
-    $status = request('status');
-    $statusLower = strtolower($status);
+@php
+$statusDisplay = $status; 
+$statusLower = strtolower($statusDisplay);
 
-    if (str_contains($statusLower, 'invest')) {
-        $color = 'bg-yellow-100 text-yellow-700';
-    } elseif (str_contains($statusLower, 'tangan')) {
-        $color = 'bg-blue-100 text-blue-700';
-    } else {
-        $color = 'bg-gray-100 text-gray-700';
-    }
-    @endphp
+if (str_contains($statusLower, 'invest')) {
+    $color = 'bg-yellow-100 text-yellow-700';
+} elseif (str_contains($statusLower, 'tangan') || str_contains($statusLower, 'proses')) {
+    $color = 'bg-blue-100 text-blue-700';
+} else {
+    $color = 'bg-gray-100 text-gray-700';
+}
+@endphp
 
     <!-- HASIL -->
     <div class="mt-6">
@@ -97,12 +142,12 @@
                         <span class="font-medium">Dampak</span>
                         <span class="col-span-2">: {{ request('impact') }}</span>
 
-                        <span class="font-medium">Status</span>
-                        <span class="col-span-2">
-                            : <span class="{{ $color }} px-2 py-1 rounded">
-                                {{ $status }}
-                              </span>
-                        </span>
+<span class="font-medium">Status</span>
+<span class="col-span-2"> : 
+    <span class="{{ $color }} px-2 py-1 rounded">
+        {{ $statusDisplay }} 
+    </span>
+</span>
 
                     </div>
 
@@ -119,6 +164,7 @@
                     <p class="font-semibold">NOC PT Indonesia Trans Network</p>
                     <p>☎️ (0721) 5607161</p>
                     <p>📧 cs@itn.net.id</p>
+                    <p>📱 +62 812 7909 2501 (WhatsApp)</p>
                 </div>
 
             </div>

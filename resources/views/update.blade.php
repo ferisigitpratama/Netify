@@ -12,9 +12,10 @@
 
     <!-- MENU -->
     <div class="flex gap-3 mb-5 justify-center">
-        <a href="/" class="bg-gray-200 px-3 py-1 rounded">Gangguan</a>
-        <a href="/update" class="bg-blue-300 px-3 py-1 rounded">Update</a>
-        <a href="/selesai" class="bg-green-200 px-3 py-1 rounded">Selesai</a>
+        <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
+        <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
+        <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
+        <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
     </div>
 
     <h1 class="text-xl font-bold mb-4 text-center">
@@ -22,15 +23,19 @@
     </h1>
 
     <!-- FORM -->
-    <form method="POST" action="/update" enctype="multipart/form-data"
+ <!--   <form method="POST" action="/update" enctype="multipart/form-data"
         class="bg-white p-5 rounded shadow">
         @csrf
 
         <input name="wilayah" placeholder="Wilayah" class="w-full border p-2 mb-2" required>
 
         <select name="status" class="w-full border p-2 mb-2">
-            <option>Dalam Penanganan</option>
-            <option>Proses Perbaikan</option>
+            <option value="">-- Pilih Status --</option>
+            <option value="Pencarian Titik Putus">Pencarian Titik Putus</option>
+            <option value="Proses Perbaikan">Proses Perbaikan</option>
+            <option value="Proses Finishing">Proses Finishing</option>
+            <option value="lainnya">Lain-lain</option>
+
         </select>
 
         <input type="file" name="gambar" class="w-full border p-2 mb-2">
@@ -38,7 +43,94 @@
         <button class="bg-blue-600 text-white px-4 py-2 w-full rounded">
             Generate Update
         </button>
-    </form>
+    </form> -->
+
+            <!-- NEW FORM -->
+        <form method="POST" action="/update" enctype="multipart/form-data"
+            class="bg-white p-5 rounded shadow">
+            @csrf
+
+            <!-- Wilayah -->
+            <input name="wilayah"
+                placeholder="Wilayah"
+                class="w-full border p-2 mb-3 rounded"
+                required>
+
+            <!-- Status -->
+           <!-- <select name="status"
+                id="status"
+                onchange="toggleOther()"
+                class="w-full border p-2 mb-3 rounded">
+                <option value="">-- Pilih Status --</option>
+                <option value="Pencarian Titik Putus">Pencarian Titik Putus</option>
+                <option value="Proses Perbaikan">Proses Perbaikan</option>
+                <option value="Proses Finishing">Proses Finishing</option>
+                <option value="Lainnya">Lain-lain</option>
+            </select> -->
+
+            <!-- Input Lainnya -->
+            <!--<input type="text"
+                name="status_lainnya"
+                id="status_lainnya"
+                placeholder="Masukkan status lain..."
+                class="w-full border p-2 mb-3 rounded"
+                style="display: none;"> -->
+
+    <select name="status" id="status" onchange="toggleOther()" class="w-full border p-2 mb-3 rounded">
+    <option value="">-- Pilih Status --</option>
+    <option value="Pencarian Titik Putus">Pencarian Titik Putus</option>
+    <option value="Proses Perbaikan">Proses Perbaikan</option>
+    <option value="Proses Finishing">Proses Finishing</option>
+    <option value="lainnya">Lain-lain</option> </select>
+
+<input type="text" name="status_lainnya" id="status_lainnya" 
+       placeholder="Masukkan status lain..." 
+       class="w-full border p-2 mb-3 rounded" 
+       style="display: none;">
+
+<script>
+    function toggleOther() {
+        let status = document.getElementById("status").value;
+        let input = document.getElementById("status_lainnya");
+
+        // Jika value di atas sudah 'lainnya', maka kondisi ini akan jalan
+        if (status === "lainnya") {
+            input.style.display = "block";
+        } else {
+            input.style.display = "none";
+            input.value = "";
+        }
+    }
+</script>
+
+            <!-- Upload Gambar -->
+            <input type="file"
+                name="gambar"
+                class="w-full border p-2 mb-3 rounded">
+
+            <!-- Button -->
+            <button
+                class="bg-blue-600 text-white px-4 py-2 w-full rounded hover:bg-blue-700 transition">
+                Generate Update
+            </button>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function toggleOther() {
+            let status = document.getElementById("status").value;
+            let input = document.getElementById("status_lainnya");
+
+            if (status === "lainnya") {
+                input.style.display = "block";
+                input.focus(); // auto fokus biar enak
+            } else {
+                input.style.display = "none";
+                input.value = "";
+            }
+        }
+    </script>
 
     @if(isset($wilayah))
 
@@ -66,12 +158,12 @@
                     Terkait gangguan yang terjadi di wilayah 
                     <span class="font-bold text-blue-600">
                         {{ strtoupper($wilayah) }}
-                    </span>, saat ini tim teknis kami sedang dalam proses perbaikan.
+                    </span>, saat ini tim teknis kami sedang dalam proses perbaikan dan berikut update perbaikan dari team teknis kami.
                 </p>
 
                 <!-- STATUS BOX -->
                 <div class="bg-gray-50 border rounded-lg p-4 mb-3">
-                    <span class="font-medium">Status :</span>
+                    <span class="font-medium">Update :</span>
                     <span class="ml-2 bg-blue-100 text-blue-700 px-2 py-1 rounded">
                         {{ $status }}
                     </span>

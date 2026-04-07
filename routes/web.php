@@ -17,3 +17,8 @@ Route::post('/update', [GeneratorController::class, 'updateGenerate']);
 
 Route::get('/selesai', [GeneratorController::class, 'selesaiForm']);
 Route::post('/selesai', [GeneratorController::class, 'selesaiGenerate']);
+
+//selesai
+
+Route::get('/maintenance', [GeneratorController::class, 'maintenanceForm']);
+Route::post('/maintenance', [GeneratorController::class, 'maintenanceGenerate']);

@@ -15,6 +15,7 @@
         <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
         <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
         <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
+        <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
     </div>
 
     <h1 class="text-xl font-bold mb-4 text-center">
@@ -26,6 +27,28 @@
         @csrf
 
         <input name="wilayah" placeholder="Wilayah" class="w-full border p-2 mb-2" required>
+        <!--<input type="datetime-local" name="startdate" class="w-full mb-2 p-2 border rounded">
+        <input type="datetime-local" name="enddate" class="w-full mb-2 p-2 border rounded"> -->
+
+        <input type="text" 
+        name="startdate" 
+        placeholder="Start Date/Time" 
+        onfocus="(this.type='datetime-local'); this.showPicker()" 
+        onblur="if(!this.value) this.type='text'"
+        class="w-full mb-2 p-2 border rounded cursor-pointer" 
+        required>
+
+        <input type="text" 
+        name="enddate" 
+        placeholder="End Date/Time" 
+        onfocus="(this.type='datetime-local'); this.showPicker()" 
+        onblur="if(!this.value) this.type='text'"
+        class="w-full mb-2 p-2 border rounded cursor-pointer" 
+        required>
+
+        <input name="root_cause" placeholder="Root Cause" class="w-full mb-2 p-2 border rounded">
+        <input name="action" placeholder="Action" class="w-full mb-2 p-2 border rounded">
+        
 
         <button class="bg-green-600 text-white px-4 py-2 w-full rounded">
             Generate Selesai
@@ -61,12 +84,24 @@
                     </span> telah kembali normal setelah dilakukan perbaikan oleh tim kami.
                 </p>
 
-                <!-- STATUS BOX -->
-                <div class="bg-green-50 border rounded-lg p-4 mb-3">
-                    <span class="font-medium">Status :</span>
-                    <span class="ml-2 bg-green-100 text-green-700 px-2 py-1 rounded">
-                        SELESAI
-                    </span>
+                <!-- BOX DETAIL -->
+
+                <div class="bg-gray-100 border border-gray-200 rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-3 gap-y-2 gap-x-4 text-sm">
+
+                        <span class="font-semibold text-gray-600">Start Date/Time</span>
+                        <span class="col-span-2 text-gray-800 font-medium">: {{ \Carbon\Carbon::parse(request('start'))->translatedFormat('d F Y H:i') }} WIB</span>
+
+                        <span class="font-semibold text-gray-600">End Date/Time</span>
+                        <span class="col-span-2 text-gray-800 font-medium">: {{ \Carbon\Carbon::parse(request('end'))->translatedFormat('d F Y H:i') }} WIB</span>
+
+                        <span class="font-semibold text-gray-600">Root Cause</span>
+                        <span class="col-span-2 text-gray-800 font-medium">: {{ request('root_cause') }}</span>
+
+                        <span class="font-semibold text-gray-600">Action</span>
+                        <span class="col-span-2 text-gray-800 font-medium">: {{ request('action') }}</span>
+
+                    </div>
                 </div>
 
                 <p>
@@ -75,9 +110,11 @@
 
                 <!-- FOOTER -->
                 <div class="mt-4 border-t pt-3 text-xs text-gray-600">
-                    <p>Email : noc@itn.net.id</p>
-                    <p>Phone : (0721) 5607161</p>
-                    <p>WhatsApp : +62 812 7909 2501</p>
+                    <p>Hormat kami,</p>
+                    <p class="font-semibold">NOC PT Indonesia Trans Network</p>
+                    <p>☎️ (0721) 5607161</p>
+                    <p>📧 cs@itn.net.id</p>
+                    <p>📱 +62 812 7909 2501 (WhatsApp)</p>
                 </div>
 
             </div>
