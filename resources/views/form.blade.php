@@ -11,12 +11,12 @@
 <div class="max-w-3xl mx-auto">
 
     <!-- MENU -->
-    <div class="flex gap-3 mb-5 justify-center">
+    <!--<div class="flex gap-3 mb-5 justify-center">
         <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
         <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
         <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
         <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
-    </div>
+    </div> -->
 
     <h1 class="text-xl font-bold mb-4 text-center">
         📡 Generator Gangguan ISP
@@ -65,9 +65,15 @@
         }
         </script>
 
-        <button class="bg-blue-600 text-white px-4 py-2 w-full rounded">
-            Generate
-        </button>
+        <div class="flex gap-2">
+            <button type="submit" name="action" value="generate" class="flex-1 bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+            Preview Template
+            </button>
+
+            <button type="submit" name="action" value="simpan" class="flex-1 bg-red-600 text-white p-2 rounded hover:bg-red-700 font-bold">
+            📢 Kirim ke Antrian (Simpan)
+            </button>
+        </div>
     </form>
 
         <script>
@@ -142,12 +148,10 @@ if (str_contains($statusLower, 'invest')) {
                         <span class="font-medium">Dampak</span>
                         <span class="col-span-2">: {{ request('impact') }}</span>
 
-<span class="font-medium">Status</span>
-<span class="col-span-2"> : 
-    <span class="{{ $color }} px-2 py-1 rounded">
-        {{ $statusDisplay }} 
-    </span>
-</span>
+                        <span class="font-medium">Status</span>
+                        <span class="col-span-2"> : 
+                        <span class="{{ $color }} px-2 py-1 rounded">{{ $statusDisplay }} </span>
+                        </span>
 
                     </div>
 

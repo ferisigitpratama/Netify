@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Carbon\Carbon;
+use App\Models\History;
 
 class GeneratorController extends Controller
 {
@@ -27,6 +28,29 @@ public function generate(Request $request)
     $statusFix = ($request->status === 'lainnya') 
              ? $request->status_lainnya 
              : $request->status;
+
+    // 2. CEK TOMBOL: Jika tombol "simpan" ditekan, baru masuk ke Database
+    if ($request->action === 'simpan') {
+        History::create([
+            'wilayah' => $request->wilayah,
+            'tipe_layanan' => 'Gangguan',
+            'waktu_mulai' => $waktuRaw,
+            'penyebab' => $request->reason,
+            'kendala_lapangan' => '-',
+        ]);
+        
+        // Opsional: Tambahkan notifikasi sukses
+        session()->flash('success', 'Gangguan berhasil dimasukkan ke antrian history!');
+    }
+
+    // --- TAMBAHKAN KODE INI ---
+    History::create([
+        'wilayah' => $request->wilayah,
+        'tipe_layanan' => 'Gangguan',
+        'waktu_mulai' => $request->waktu,
+        'penyebab' => $request->reason,
+        'kendala_lapangan' => '-', // Sementara diisi strip dulu
+    ]);
 
     $text = "PT INDONESIA TRANS NETWORK
 
@@ -106,14 +130,39 @@ Terkait gangguan yang terjadi di wilayah {$request->wilayah}, saat ini tim tekni
     // ================= SELESAI =================
     public function selesaiForm()
     {
-        return view('selesai');
-    }
+    // Mengambil data dari database yang tipe_layanannya 'Gangguan' 
+    // dan belum memiliki waktu_selesai (masih aktif)
+    $gangguanAktif = History::where('tipe_layanan', 'Gangguan')
+                            ->whereNull('waktu_selesai')
+                            ->get();
+
+    return view('selesai', compact('gangguanAktif'));
+}
 
     public function selesaiGenerate(Request $request)
     {
+        $history = History::find($request->history_id);
+        if (!$history) {
+        return back()->with('error', 'Gangguan tidak ditemukan.');
+        }
 
         $startdate = \Carbon\Carbon::parse($request->startdate)->translatedFormat('d F Y H:i');
         $enddate = \Carbon\Carbon::parse($request->enddate)->translatedFormat('d F Y H:i');
+
+        $start = Carbon::parse($request->startdate);
+        $end = Carbon::parse($request->enddate);
+        $durasi = $start->diffInMinutes($end);
+
+        $history->update([
+        'wilayah' => $request->wilayah,
+        'tipe_layanan' => 'Selesai',
+        'waktu_mulai' => $request->startdate,
+        'waktu_selesai' => $request->enddate,
+        'penyebab' => $request->root_cause,
+        'kendala_lapangan' => $request->kendala ?? '-', // Menyimpan data kendala
+        'durasi_menit' => $durasi,
+        ]);
+
 
         $label1 = str_pad('Start Date/Time', 20);
         $label2 = str_pad('End Date/Time', 20);
@@ -142,14 +191,22 @@ NOC PT INDONESIA TRANS NETWORK
 📧 cs@itn.net.id
 📱 +62 812 7909 2501 (WhatsApp)";
 
-        return view('selesai', [
-            'text' => $text,
-            'wilayah' => $request->wilayah,
-            'startdate' => $startdate,
-            'root_cause' => $request->root_cause,
-            'action' => $request->action,
-            'enddate' => $enddate
-        ]);
+$gangguanAktif = History::where('tipe_layanan', 'Gangguan')
+                            ->whereNull('waktu_selesai')
+                            ->get();
+
+return view('selesai', [
+        'text' => $text,
+        'wilayah' => $request->wilayah,
+        'root_cause' => $request->root_cause,
+        'action' => $request->action,
+        'kendala' => $request->kendala,
+        'startdate' => $start->translatedFormat('d F Y H:i'),
+        'enddate' => $end->translatedFormat('d F Y H:i'),
+        'startdate_raw' => $request->startdate,
+        'enddate_raw' => $request->enddate,
+        'gangguanAktif' => $gangguanAktif
+    ]);
     }
 
     // ================= MAINTENANCE =================
@@ -210,4 +267,25 @@ NOC PT Indonesia Trans Network
         'activity' => $request->activity
     ]);
 }
+    public function history()
+    {
+    // Mengambil semua data history, diurutkan dari yang terbaru
+    $data = History::orderBy('created_at', 'desc')->get();
+    
+    return view('history', compact('data'));
+    }
+
+    public function dashboard()
+{
+    // Statistik sederhana
+    $totalGangguan = History::where('tipe_layanan', 'Gangguan')->count();
+    $totalMaintenance = History::where('tipe_layanan', 'Maintenance')->count();
+    $totalSelesai = History::where('tipe_layanan', 'Selesai')->count();
+    
+    // Ambil 5 riwayat terakhir untuk ditampilkan sekilas
+    $latestLogs = History::orderBy('created_at', 'desc')->take(5)->get();
+
+    return view('dashboard', compact('totalGangguan', 'totalMaintenance', 'totalSelesai', 'latestLogs'));
+}
+
 }

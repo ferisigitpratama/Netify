@@ -77,7 +77,9 @@
             "dont-discover": []
         }
     },
-    "config": {
+    "config": 
+    
+        {
         "optimize-autoloader": true,
         "preferred-install": "dist",
         "sort-packages": true,
@@ -87,5 +89,9 @@
         }
     },
     "minimum-stability": "stable",
-    "prefer-stable": true
+    "prefer-stable": true,
+    "platform-check": false,
+    "platform": {
+        "php": "8.3.30"
+    }
 }

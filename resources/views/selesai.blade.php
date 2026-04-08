@@ -11,12 +11,12 @@
 <div class="max-w-3xl mx-auto">
 
     <!-- MENU -->
-    <div class="flex gap-3 mb-5 justify-center">
+    <!-- <div class="flex gap-3 mb-5 justify-center">
         <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
         <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
         <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
         <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
-    </div>
+    </div> -->
 
     <h1 class="text-xl font-bold mb-4 text-center">
         ✅ Gangguan Selesai
@@ -25,6 +25,16 @@
     <!-- FORM -->
     <form method="POST" action="/selesai" class="bg-white p-5 rounded shadow">
         @csrf
+
+        <label class="block mb-1 text-sm font-semibold text-gray-700">Pilih Gangguan Aktif:</label>
+    <select name="history_id" class="w-full mb-4 p-2 border rounded shadow-sm bg-white" required>
+        <option value="">-- Pilih Gangguan Yang Akan Diselesaikan --</option>
+        @foreach($gangguanAktif as $g)
+            <option value="{{ $g->id }}">
+                {{ $g->wilayah }} (Mulai: {{ \Carbon\Carbon::parse($g->waktu_mulai)->format('d/m H:i') }})
+            </option>
+        @endforeach
+    </select>
 
         <input name="wilayah" placeholder="Wilayah" class="w-full border p-2 mb-2" required>
         <!--<input type="datetime-local" name="startdate" class="w-full mb-2 p-2 border rounded">
@@ -48,6 +58,11 @@
 
         <input name="root_cause" placeholder="Root Cause" class="w-full mb-2 p-2 border rounded">
         <input name="action" placeholder="Action" class="w-full mb-2 p-2 border rounded">
+
+        <input name="root_cause" placeholder="Penyebab (Root Cause)" value="{{ $root_cause ?? '' }}" class="w-full mb-2 p-2 border rounded" required>
+        <input name="action" placeholder="Tindakan (Action)" value="{{ $action ?? '' }}" class="w-full mb-2 p-2 border rounded" required>
+
+        <textarea name="kendala" placeholder="Kendala Lapangan (Hujan, Akses Lokasi, Listrik, dll) - Isi '-' jika tidak ada" class="w-full mb-2 p-2 border rounded" rows="2">{{ $kendala ?? '' }}</textarea>
         
 
         <button class="bg-green-600 text-white px-4 py-2 w-full rounded">
