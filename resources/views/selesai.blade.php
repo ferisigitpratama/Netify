@@ -86,23 +86,23 @@
 
                 <!-- BOX DETAIL -->
 
-                <div class="bg-gray-100 border border-gray-200 rounded-lg p-4 mb-4">
-                    <div class="grid grid-cols-3 gap-y-2 gap-x-4 text-sm">
+            <div class="bg-gray-100 border border-gray-200 rounded-lg p-4 mb-4">
+                <div class="grid grid-cols-3 gap-y-2 gap-x-4 text-sm">
 
-                        <span class="font-semibold text-gray-600">Start Date/Time</span>
-                        <span class="col-span-2 text-gray-800 font-medium">: {{ \Carbon\Carbon::parse(request('start'))->translatedFormat('d F Y H:i') }} WIB</span>
+                <span class="font-semibold text-gray-600">Start Date/Time</span>
+                <span class="col-span-2 text-gray-800 font-medium">: {{ $startdate }} WIB</span>
 
-                        <span class="font-semibold text-gray-600">End Date/Time</span>
-                        <span class="col-span-2 text-gray-800 font-medium">: {{ \Carbon\Carbon::parse(request('end'))->translatedFormat('d F Y H:i') }} WIB</span>
+                <span class="font-semibold text-gray-600">End Date/Time</span>
+                <span class="col-span-2 text-gray-800 font-medium">: {{ $enddate }} WIB</span>
 
-                        <span class="font-semibold text-gray-600">Root Cause</span>
-                        <span class="col-span-2 text-gray-800 font-medium">: {{ request('root_cause') }}</span>
+                <span class="font-semibold text-gray-600">Root Cause</span>
+                <span class="col-span-2 text-gray-800 font-medium">: {{ $root_cause }}</span>
 
-                        <span class="font-semibold text-gray-600">Action</span>
-                        <span class="col-span-2 text-gray-800 font-medium">: {{ request('action') }}</span>
+                <span class="font-semibold text-gray-600">Action</span>
+                <span class="col-span-2 text-gray-800 font-medium">: {{ $action }}</span>
 
-                    </div>
                 </div>
+            </div>
 
                 <p>
                     Terima kasih atas kesediaannya dalam menunggu.
