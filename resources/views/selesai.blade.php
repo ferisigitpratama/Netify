@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Gangguan Selesai</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
 </head>
 
 <body class="bg-gray-100 p-6">

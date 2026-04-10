@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Generator Gangguan ISP</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 </head>
 
 <body class="bg-gray-100 p-6">
