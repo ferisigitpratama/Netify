@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Update Gangguan</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
 </head>
 
 <body class="bg-gray-100 p-6">
@@ -11,12 +12,23 @@
 <div class="max-w-3xl mx-auto">
 
     <!-- MENU -->
-    <!-- <div class="flex gap-3 mb-5 justify-center">
-        <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
-        <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
-        <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
-        <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
-    </div> -->
+<div class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white/80 backdrop-blur-xl border-r border-gray-100 shadow-sm z-50">
+    <div class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white/80 backdrop-blur-xl border-r border-gray-100 shadow-sm z-50">
+        <nav class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white shadow-xl z-50 border-r border-gray-100">
+            <div class="mb-10 font-black text-blue-600 text-xl tracking-tighter">n.</div>
+    
+            <div class="flex flex-col gap-6">
+                <a href="/" title="Dashboard" class="w-12 h-12 rounded-2xl {{ request()->is('/') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🏠</a>
+                <a href="/history" title="Riwayat" class="w-12 h-12 rounded-2xl {{ request()->is('history*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">📊</a>
+                <a href="/maintenance" title="Maintenance" class="w-12 h-12 rounded-2xl {{ request()->is('maintenance*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🛠️</a>
+                <a href="/selesai" title="Selesai" class="w-12 h-12 rounded-2xl {{ request()->is('selesai*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">✅</a>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="ml-20 max-w-3xl mx-auto py-10 px-6">
+    </div>
 
     <h1 class="text-xl font-bold mb-4 text-center">
         📡 Update Gangguan

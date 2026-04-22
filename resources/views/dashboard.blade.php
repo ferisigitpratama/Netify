@@ -7,6 +7,21 @@
 </head>
 <body class="bg-gray-100 p-6">
     <div class="max-w-5xl mx-auto">
+<nav class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white shadow-xl z-50 border-r border-gray-100">
+    <div class="mb-10 font-black text-blue-600 text-xl tracking-tighter">n.</div>
+    
+    <div class="flex flex-col gap-6">
+        <a href="/" title="Dashboard" class="w-12 h-12 rounded-2xl {{ request()->is('/') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🏠</a>
+        
+        <a href="/history" title="Riwayat" class="w-12 h-12 rounded-2xl {{ request()->is('history*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">📊</a>
+        
+        <a href="/update" title="Update" class="w-12 h-12 rounded-2xl {{ request()->is('update*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">⚡</a>
+
+        <a href="/maintenance" title="Maintenance" class="w-12 h-12 rounded-2xl {{ request()->is('maintenance*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🛠️</a>
+        
+        <a href="/selesai" title="Selesai" class="w-12 h-12 rounded-2xl {{ request()->is('selesai*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">✅</a>
+    </div>
+</nav>
         <h1 class="text-3xl font-bold mb-8 text-blue-700 text-center uppercase tracking-wider italic">
             📡 NOC Service Control Center
         </h1>
@@ -34,7 +49,7 @@
                     <span class="font-medium text-red-700">Gangguan</span>
                 </a>
                 <a href="/update" class="flex flex-col items-center p-4 bg-orange-50 rounded-xl hover:bg-orange-100 transition border border-orange-200">
-                    <span class="text-2xl mb-2">🔄</span>
+                    <span class="text-2xl mb-2">⚡</span>
                     <span class="font-medium text-orange-700">Update</span>
                 </a>
                 <a href="/selesai" class="flex flex-col items-center p-4 bg-green-50 rounded-xl hover:bg-green-100 transition border border-green-200">

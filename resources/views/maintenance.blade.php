@@ -1,8 +1,9 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Generator Schedule Maintenance</title>
+    <title>netify - Maintenance</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -10,193 +11,138 @@
 
 <div class="max-w-3xl mx-auto">
 
-    <!-- MENU -->
-    <div class="flex gap-3 mb-5 justify-center">
-        <a href="/" class="bg-red-200 px-3 py-1 rounded">Gangguan</a>
-        <a href="/update" class="bg-orange-200 px-3 py-1 rounded">Update</a>
-        <a href="/selesai" class="bg-green-300 px-3 py-1 rounded">Selesai</a>
-        <a href="/maintenance" class="bg-purple-200 px-3 py-1 rounded">Maintenance</a>
+<div class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white/80 backdrop-blur-xl border-r border-gray-100 shadow-sm z-50">
+    <div class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white/80 backdrop-blur-xl border-r border-gray-100 shadow-sm z-50">
+        <nav class="fixed top-0 left-0 h-screen w-20 flex flex-col items-center py-8 bg-white shadow-xl z-50 border-r border-gray-100">
+            <div class="mb-10 font-black text-blue-600 text-xl tracking-tighter">n.</div>
+    
+            <div class="flex flex-col gap-6">
+                <a href="/" title="Dashboard" class="w-12 h-12 rounded-2xl {{ request()->is('/') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🏠</a>
+                <a href="/history" title="Riwayat" class="w-12 h-12 rounded-2xl {{ request()->is('history*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">📊</a>
+                <a href="/maintenance" title="Maintenance" class="w-12 h-12 rounded-2xl {{ request()->is('maintenance*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">🛠️</a>
+                <a href="/selesai" title="Selesai" class="w-12 h-12 rounded-2xl {{ request()->is('selesai*') ? 'bg-blue-600 text-white shadow-lg shadow-blue-200' : 'bg-gray-50 text-gray-400 hover:bg-gray-100' }} flex items-center justify-center transition">✅</a>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<div class="ml-20 max-w-3xl mx-auto py-10 px-6">
     </div>
 
-    <h1 class="text-xl font-bold mb-4 text-center">
-        📡 Generator Schedule Maintenance
+    <h1 class="text-xl font-bold mb-4 text-center text-purple-700">
+        🛠 Urgent Maintenance
     </h1>
 
-    <!-- FORM -->
-<form id="maintenanceForm" method="POST" action="/maintenance" class="bg-white p-5 rounded shadow">
-    @csrf
+    <form method="POST" action="{{ route('maintenance.generate') }}" class="bg-white p-5 rounded shadow">
+        @csrf
 
-    <input name="customer" placeholder="Customer Name" value="{{ $customer ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    <input name="customerid" placeholder="Customer ID" value="{{ $customerid ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    
-    <input type="datetime-local" name="start" id="start" value="{{ $start ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    <input type="datetime-local" name="end" id="end" value="{{ $end ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    
-    <input name="impact" placeholder="Impact" value="{{ $impact ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    <input name="downtime" placeholder="Estimated Downtime" value="{{ $downtime ?? '' }}" class="w-full mb-2 p-2 border rounded">
-    <input name="activity" placeholder="Activity" value="{{ $activity ?? '' }}" class="w-full mb-2 p-2 border rounded">
-
-    <div class="flex gap-2">
-        <button type="submit" class="bg-blue-600 text-white px-4 py-2 w-full rounded hover:bg-blue-700 transition">
-            Generate
-        </button>
-        
-        <button type="button" onclick="clearForm()" class="bg-red-500 text-white px-4 py-2 w-1/3 rounded hover:bg-red-600 transition">
-            Clear
-        </button>
-    </div>
-</form>
-
-<script>
-function clearForm() {
-    // 1. Reset semua input di form
-    document.getElementById("maintenanceForm").reset();
-    
-    // 2. Redirect ke halaman maintenance kosong (opsional) 
-    // agar hasil "Capture" di bawah juga hilang
-    window.location.href = "/maintenance";
-}
-</script>
-
-    @if(isset($text))
-
-    @php
-    $status = request('status');
-    $statusLower = strtolower($status);
-
-    if (str_contains($statusLower, 'invest')) {
-        $color = 'bg-yellow-100 text-yellow-700';
-    } elseif (str_contains($statusLower, 'tangan')) {
-        $color = 'bg-blue-100 text-blue-700';
-    } else {
-        $color = 'bg-gray-100 text-gray-700';
-    }
-    @endphp
-
-    <!-- HASIL -->
-    <div class="mt-6">
-
-        <div id="capture" class="bg-white p-6 w-[500px] mx-auto rounded-xl shadow">
-
-            <!-- HEADER -->
-            <div class="text-center mb-4">
-                <h2 class="font-bold text-lg text-blue-600">
-                    PT INDONESIA TRANS NETWORK
-                </h2>
-                <p class="text-sm text-gray-500">
-                    INFORMASI SCHEDULE MAINTENANCE
-                </p>
-            </div>
-
-            <!-- CONTENT -->
-            <div class="text-sm text-gray-700">
-
-                <p class="mb-3 font-semibold">Dear Valued Customer,</p>
-
-                <p class="mb-3">
-                    Terima kasih atas kepercayaannya telah menggunakan layanan dari PT Indonesia Trans Network.<br>
-                    Kami memohon maaf atas ketidaknyamanan yang terjadi. Melalui pesan ini kami informasikan bahwa akan dilakukan Urgent Maintenance yang berdampak pada gangguan layanan, sebagai upaya kami dalam meningkatkan kualitas layanan.
-                    <span class="font-bold text-blue-600">
-                        {{ strtoupper(request('wilayah')) }}
-                    </span>.
-                </p>
-
-                <!-- BOX DETAIL -->
-            <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 mb-3">
-                <div class="grid grid-cols-5 gap-y-2 text-sm">
-        
-                    <span class="font-medium col-span-2">Customer Name</span>
-                    <span class="col-span-3">: {{ request('customer') }}</span>
-
-                    <span class="font-medium col-span-2">Customer ID</span>
-                    <span class="col-span-3">: {{ request('customerid') }}</span>
-
-                    <span class="font-medium col-span-2">Start Date/Time</span>
-                    <span class="col-span-3">: {{ \Carbon\Carbon::parse(request('start'))->translatedFormat('d F Y H:i') }} WIB</span>
-
-                    <span class="font-medium col-span-2">End Date/Time</span>
-                    <span class="col-span-3">: {{ \Carbon\Carbon::parse(request('end'))->translatedFormat('d F Y H:i') }} WIB</span>
-
-                    <span class="font-medium col-span-2">Impact</span>
-                    <span class="col-span-3">: {{ request('impact') }}</span>
-
-                    <span class="font-medium col-span-2">Estimated Downtime</span>
-                    <span class="col-span-3">: {{ request('downtime') }}</span>
-
-                    <span class="font-medium col-span-2">Activity</span>
-                    <span class="col-span-3">: {{ request('activity') }}</span>
-        
-                </div>
-            </div>
-                <p class="mb-3">
-                    Demikian informasi yang dapat kami sampaikan. Terima kasih atas perhatian dan kerjasamanya.
-                    Kami menyampaikan permohonan maaf yang sebesar-besarnya atas ketidaknyamanan tersebut.
-                </p>
-
-                <!-- FOOTER -->
-                <div class="mt-4 border-t pt-3 text-xs text-gray-600">
-                    <p>Hormat kami,</p>
-                    <p class="font-semibold">NOC PT Indonesia Trans Network</p>
-                    <p>☎️ (0721) 5607161</p>
-                    <p>📧 cs@itn.net.id</p>
-                    <p>📱 +62 812 7909 2501 (WhatsApp)</p>
-                </div>
-
-            </div>
-
+        <div class="grid grid-cols-2 gap-2 mb-2">
+            <input name="customer" placeholder="Customer Name" class="border p-2 rounded" required value="{{ $customer ?? '' }}">
+            <input name="customerid" placeholder="Customer ID" class="border p-2 rounded" required value="{{ $customerid ?? '' }}">
         </div>
 
-        <!-- BUTTON -->
-        <div class="mt-4 flex justify-center">
-            <button onclick="downloadImage()"
-                class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700">
-                Download Gambar
+        <div class="grid grid-cols-2 gap-2 mb-2">
+            <div>
+                <label class="text-xs text-gray-500">Start Date/Time</label>
+                <!--<input type="datetime-local" name="start" class="w-full border p-2 rounded" required value="{{ $start_raw ?? '' }}"> -->
+                <input type="text" 
+                    name="start" 
+                    placeholder="Start Date/Time" 
+                    onfocus="(this.type='datetime-local'); this.showPicker()" 
+                    onblur="if(!this.value) this.type='text'"
+                    class="w-full mb-2 p-2 border rounded cursor-pointer" 
+                    required>
+            </div>
+            <div>
+                <label class="text-xs text-gray-500">End Date/Time</label>
+                <!--<input type="datetime-local" name="end" class="w-full border p-2 rounded" required value="{{ $end_raw ?? '' }}"> -->
+                <input type="text" 
+                    name="end" 
+                    placeholder="End Date/Time" 
+                    onfocus="(this.type='datetime-local'); this.showPicker()" 
+                    onblur="if(!this.value) this.type='text'"
+                    class="w-full mb-2 p-2 border rounded cursor-pointer" 
+                    required>
+
+            </div>
+        </div>
+
+        <input name="impact" placeholder="Impact (e.g. Downtime Service)" class="w-full border p-2 mb-2 rounded" required value="{{ $impact ?? '' }}">
+        <input name="downtime" placeholder="Estimated Downtime (e.g. 30 Minutes)" class="w-full border p-2 mb-2 rounded" required value="{{ $downtime ?? '' }}">
+        
+        <textarea name="activity" placeholder="Activity Description" class="w-full border p-2 mb-4 rounded" rows="3" required>{{ $activity ?? '' }}</textarea>
+
+        <div class="flex gap-2">
+            <button type="submit" name="action" value="generate" class="flex-1 bg-gray-600 text-white p-2 rounded hover:bg-gray-700">
+                Preview
+            </button>
+            <button type="submit" name="action" value="simpan" class="flex-1 bg-purple-600 text-white p-2 rounded font-bold hover:bg-purple-700">
+                📢 Simpan & Generate
             </button>
         </div>
+    </form>
 
-        <!-- TEXT -->
-        <div class="mt-4">
-    <textarea id="textCopy" class="w-full p-3 border rounded font-mono" rows="10">{{ $text }}</textarea>
+    @if(isset($text))
+    <div class="mt-6">
+        <div id="capture" class="bg-white p-6 w-[500px] mx-auto rounded-xl shadow">
+            <div class="text-center mb-4 border-b pb-3">
+                <h2 class="font-bold text-lg text-purple-600">PT INDONESIA TRANS NETWORK</h2>
+                <p class="text-xs text-gray-500 italic">URGENT MAINTENANCE NOTICE</p>
+            </div>
 
-    <button onclick="copyText()" 
-        class="mt-2 bg-green-600 text-white px-4 py-2 rounded w-full hover:bg-green-700">
-        Copy Text
-    </button>
-</div>
+            <div class="text-sm text-gray-700">
+                <p class="mb-3">Dear Valued Customer,</p>
+                <p class="mb-3 text-justify">Kami informasikan bahwa akan dilakukan <b>Urgent Maintenance</b> untuk meningkatkan kualitas layanan di wilayah Anda.</p>
 
+                <div class="bg-purple-50 border border-purple-100 rounded-lg p-4 mb-4">
+                    <div class="grid grid-cols-3 gap-y-1 text-xs">
+                        <span class="text-gray-500">Customer</span>
+                        <span class="col-span-2 font-semibold">: {{ $customer }}</span>
+                        
+                        <span class="text-gray-500">Start</span>
+                        <span class="col-span-2">: {{ \Carbon\Carbon::parse(request('start'))->translatedFormat('d F Y H:i') }} WIB</span>
+                        
+                        <span class="text-gray-500">End</span>
+                        <span class="col-span-2 font-semibold">: {{ \Carbon\Carbon::parse(request('end'))->translatedFormat('d F Y H:i') }} WIB</span>
+                        
+                        <span class="text-gray-500">Impact</span>
+                        <span class="col-span-2 font-semibold text-red-600">: {{ $impact }}</span>
+                        
+                        <span class="text-gray-500">Activity</span>
+                        <span class="col-span-2 font-semibold">: {{ $activity }}</span>
+                    </div>
+                </div>
+
+                <p class="text-xs text-gray-500 mt-4 border-t pt-2 italic">Hormat kami, NOC PT ITN</p>
+            </div>
+        </div>
+
+        <div class="mt-4 flex flex-col gap-2">
+            <button onclick="downloadImage()" class="bg-blue-600 text-white p-2 rounded">Download Gambar</button>
+            <textarea id="textCopy" class="w-full p-3 border rounded font-mono text-xs" rows="8">{{ $text }}</textarea>
+            <button onclick="copyText()" class="bg-green-600 text-white p-2 rounded">Copy Text WhatsApp</button>
+        </div>
     </div>
-
     @endif
-
 </div>
 
-<!-- SCRIPT DOWNLOAD -->
 <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
-
 <script>
-function downloadImage() {
-    const element = document.getElementById("capture");
+    function downloadImage() {
+        html2canvas(document.getElementById("capture"), { scale: 2 }).then(canvas => {
+            let link = document.createElement("a");
+            link.download = "maintenance-{{ $customer ?? 'notice' }}.png";
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    }
 
-    html2canvas(element, {
-        scale: 2,
-        backgroundColor: "#ffffff"
-    }).then(canvas => {
-        const link = document.createElement("a");
-        link.download = "gangguan.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-    });
-}
-
-function copyText() {
-    let textArea = document.getElementById("textCopy");
-    textArea.select();
-    textArea.setSelectionRange(0, 99999);
-
-    document.execCommand("copy");
-
-    alert("Text berhasil di-copy!");
-}
+    function copyText() {
+        let textArea = document.getElementById("textCopy");
+        textArea.select();
+        document.execCommand("copy");
+        alert("Text berhasil disalin!");
+    }
 </script>
 
 </body>

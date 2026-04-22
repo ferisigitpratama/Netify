@@ -29,6 +29,8 @@ public function generate(Request $request)
              ? $request->status_lainnya 
              : $request->status;
 
+             $waktuRaw = $request->waktu;
+
     // 2. CEK TOMBOL: Jika tombol "simpan" ditekan, baru masuk ke Database
     if ($request->action === 'simpan') {
         History::create([
@@ -271,8 +273,9 @@ NOC PT Indonesia Trans Network
     {
     // Mengambil semua data history, diurutkan dari yang terbaru
     $data = History::orderBy('created_at', 'desc')->get();
+    $histories = History::orderBy('created_at', 'desc')->get();
     
-    return view('history', compact('data'));
+    return view('history', compact('data', 'histories'));
     }
 
     public function dashboard()
@@ -286,6 +289,52 @@ NOC PT Indonesia Trans Network
     $latestLogs = History::orderBy('created_at', 'desc')->take(5)->get();
 
     return view('dashboard', compact('totalGangguan', 'totalMaintenance', 'totalSelesai', 'latestLogs'));
+}
+
+// Fungsi Hapus
+public function destroy($id)
+{
+    $item = History::findOrFail($id);
+
+    // Cek jika sudah selesai
+    if ($item->waktu_selesai) {
+        return back()->with('error', 'Data yang sudah selesai tidak dapat dihapus.');
+    }
+
+    $item->delete();
+    return back()->with('success', 'Data berhasil dihapus.');
+}
+
+// Fungsi Menampilkan Form Edit
+public function edit($id)
+{
+    $item = History::findOrFail($id);
+
+    // Cek jika sudah selesai
+    if ($item->waktu_selesai) {
+        return redirect()->route('history.index')->with('error', 'Data yang sudah selesai tidak dapat diedit.');
+    }
+
+    return view('history_edit', compact('item'));
+}
+
+// Fungsi Menyimpan Perubahan Edit
+public function updateHistory(Request $request, $id)
+{
+    // 1. Cari data yang akan diupdate
+    $item = History::findOrFail($id);
+
+    // 2. Update data (pastikan fillable di Model sudah diset)
+    $item->update([
+        'wilayah' => $request->wilayah,
+        'penyebab' => $request->penyebab,
+        'waktu_mulai' => $request->waktu_mulai,
+        'waktu_selesai' => $request->waktu_selesai,
+        // tambahkan field lain jika ada
+    ]);
+
+    // 3. REDIRECT KEMBALI KE HALAMAN HISTORY
+    return redirect()->route('history.index')->with('success', 'Data riwayat berhasil diperbarui!');
 }
 
 }
