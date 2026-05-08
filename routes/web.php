@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GeneratorController;
+use App\Http\Controllers\RekapController; //
 
 //problem
 
@@ -44,3 +45,6 @@ Route::delete('/history/{id}', [GeneratorController::class, 'destroy'])->name('h
 // Route untuk Edit (Menampilkan form dan Update data)
 Route::get('/history/{id}/edit', [GeneratorController::class, 'edit'])->name('history.edit');
 Route::put('/history/{id}', [GeneratorController::class, 'updateHistory'])->name('history.update');
+
+// Rekap
+Route::get('/rekap', [RekapController::class, 'index'])->name('rekap.index');
